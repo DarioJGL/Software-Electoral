@@ -1,0 +1,2661 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEEP POLITICO | Cómo funciona realmente el software electoral en Colombia</title>
+    <meta name="description"
+        content="Investigación basada en evidencia sobre el software electoral de la Registraduría Nacional de Colombia: qué hace, qué no hace, y qué dicen las auditorías, fallos judiciales y observadores internacionales.">
+    <meta name="keywords"
+        content="software electoral Colombia, Registraduría Nacional, E-14, preconteo, escrutinio, Thomas Greg, auditorías electorales, MOE, OEA">
+    <meta name="author" content="El expediente del voto">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title"
+        content="El expediente del voto | Cómo funciona realmente el software electoral en Colombia">
+    <meta property="og:description"
+        content="Una investigación basada en auditorías, documentos oficiales y análisis técnicos sobre el sistema electoral colombiano.">
+    <meta property="og:locale" content="es_CO">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="El expediente del voto">
+    <meta name="twitter:description"
+        content="Cómo funciona realmente el software electoral en Colombia: evidencia, auditorías y verificación de afirmaciones.">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "¿Cómo funciona realmente el software electoral de Colombia?",
+  "description": "Investigación basada en evidencia sobre el sistema electoral colombiano: preconteo, escrutinio, censo, auditorías y verificación de afirmaciones.",
+  "inLanguage": "es-CO",
+  "about": ["Software electoral Colombia", "Registraduría Nacional", "Auditorías electorales"]
+}
+</script>
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ============================================
+   TOKENS
+   ============================================ */
+        :root {
+            --paper: #FAF8F4;
+            --paper-raised: #FFFFFF;
+            --ink: #1A1A18;
+            --ink-soft: #4A4843;
+            --ink-faint: #8A8782;
+            --line: #DEDACF;
+            --line-strong: #C9C4B5;
+            --navy: #1E3A5F;
+            --navy-soft: #2D4F7C;
+            --navy-tint: #E8EDF3;
+            --stamp-red: #B33A3A;
+            --stamp-red-tint: #F5E6E4;
+            --confirmed: #2F6B4F;
+            --confirmed-tint: #E5EFE8;
+            --partial: #9C7A1F;
+            --partial-tint: #F3ECDC;
+            --nodata: #6B6862;
+            --nodata-tint: #EAE8E3;
+            --shadow-card: 0 1px 2px rgba(26, 26, 24, 0.04), 0 4px 16px rgba(26, 26, 24, 0.05);
+            --shadow-raised: 0 2px 8px rgba(26, 26, 24, 0.06), 0 12px 32px rgba(26, 26, 24, 0.08);
+            --radius-s: 4px;
+            --radius-m: 8px;
+            --radius-l: 14px;
+            --font-display: 'Fraunces', serif;
+            --font-body: 'Inter', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --max-w: 1180px;
+            --transition: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --paper: #15171A;
+            --paper-raised: #1C1F23;
+            --ink: #ECE9E2;
+            --ink-soft: #B5B1A8;
+            --ink-faint: #767369;
+            --line: #2C2F33;
+            --line-strong: #3A3D41;
+            --navy: #6E96C4;
+            --navy-soft: #527AA8;
+            --navy-tint: #1C2733;
+            --stamp-red: #D97A7A;
+            --stamp-red-tint: #2E1F1F;
+            --confirmed: #6FBE93;
+            --confirmed-tint: #1B2A22;
+            --partial: #D4B05A;
+            --partial-tint: #2C2616;
+            --nodata: #9C9890;
+            --nodata-tint: #24262A;
+            --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 16px rgba(0, 0, 0, 0.3);
+            --shadow-raised: 0 2px 8px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            font-size: 16px;
+            transition: background var(--transition), color var(--transition);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        img,
+        svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        :focus-visible {
+            outline: 2.5px solid var(--navy);
+            outline-offset: 2px;
+            border-radius: 2px;
+        }
+
+        .wrap {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        @media (max-width:640px) {
+            .wrap {
+                padding: 0 18px;
+            }
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--navy);
+            font-weight: 500;
+        }
+
+        [data-theme="dark"] .eyebrow {
+            color: var(--navy);
+        }
+
+        .eyebrow::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--navy);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+        }
+
+        .sec-title {
+            font-size: clamp(28px, 4vw, 42px);
+            line-height: 1.08;
+            margin-top: 10px;
+            max-width: 18ch;
+        }
+
+        .sec-kicker {
+            font-size: 16px;
+            color: var(--ink-soft);
+            max-width: 58ch;
+            margin-top: 14px;
+            line-height: 1.65;
+        }
+
+        .sec-head {
+            margin-bottom: 48px;
+        }
+
+        section {
+            padding: 96px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        @media (max-width:768px) {
+            section {
+                padding: 64px 0;
+            }
+        }
+
+        /* ============================================
+   SKIP LINK / A11Y
+   ============================================ */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            background: var(--navy);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 0 0 8px 0;
+            z-index: 200;
+            font-size: 14px;
+        }
+
+        .skip-link:focus {
+            left: 0;
+        }
+
+        /* ============================================
+   HEADER
+   ============================================ */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: color-mix(in srgb, var(--paper) 88%, transparent);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            width: 30px;
+            height: 30px;
+            border: 1.5px solid var(--ink);
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .brand-text-full {
+            display: inline;
+        }
+
+        @media (max-width:480px) {
+            .brand-text-full {
+                display: none;
+            }
+        }
+
+        nav.primary-nav {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        nav.primary-nav a {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--ink-soft);
+            text-decoration: none;
+            transition: color var(--transition);
+            position: relative;
+        }
+
+        nav.primary-nav a:hover {
+            color: var(--ink);
+        }
+
+        @media (max-width:920px) {
+            nav.primary-nav {
+                display: none;
+            }
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--line-strong);
+            background: var(--paper-raised);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color var(--transition);
+            color: var(--ink);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--navy);
+        }
+
+        .theme-toggle svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--line-strong);
+            background: var(--paper-raised);
+            align-items: center;
+            justify-content: center;
+            color: var(--ink);
+        }
+
+        @media (max-width:920px) {
+            .menu-toggle {
+                display: flex;
+            }
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            border-bottom: 1px solid var(--line);
+            background: var(--paper);
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            padding: 16px 24px;
+            border-top: 1px solid var(--line);
+            text-decoration: none;
+            color: var(--ink);
+            font-size: 15px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="#main" class="skip-link">Saltar al contenido principal</a>
+
+    <header>
+        <div class="wrap nav-row">
+            <a href="#top" class="brand">
+                <span class="brand-mark" aria-hidden="true">E14</span>
+                <span class="brand-text-full">El expediente del voto - DEEP POLITICO</span>
+            </a>
+            <nav class="primary-nav" aria-label="Navegación principal">
+                <a href="#proceso">El proceso</a>
+                <a href="#conteo">¿Cuenta votos?</a>
+                <a href="#denuncias">Denuncias</a>
+                <a href="#tabla">Verificación</a>
+                <a href="#documentos">Documentos</a>
+                <a href="#conclusiones">Conclusiones</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Cambiar modo claro/oscuro">
+                    <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round">
+                        <circle cx="12" cy="12" r="4" />
+                        <path
+                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                    </svg>
+                    <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" style="display:none">
+                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                    </svg>
+                </button>
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M3 6h18M3 12h18M3 18h18" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#proceso">El proceso</a>
+            <a href="#conteo">¿Cuenta votos?</a>
+            <a href="#censo">Censo electoral</a>
+            <a href="#denuncias">Denuncias</a>
+            <a href="#auditorias">Auditorías</a>
+            <a href="#tabla">Verificación</a>
+            <a href="#documentos">Documentos</a>
+            <a href="#conclusiones">Conclusiones</a>
+        </div>
+    </header>
+    <style>
+        /* ============================================
+   HERO
+   ============================================ */
+        .hero {
+            position: relative;
+            padding: 88px 0 110px;
+            border-bottom: 1px solid var(--line);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(var(--line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--line) 1px, transparent 1px);
+            background-size: 64px 64px;
+            opacity: 0.35;
+            mask-image: linear-gradient(to bottom, black, transparent 85%);
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        @media (max-width:920px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+        }
+
+        .hero-title {
+            font-size: clamp(34px, 5.2vw, 58px);
+            line-height: 1.05;
+            margin-top: 18px;
+            max-width: 16ch;
+        }
+
+        .hero-sub {
+            font-size: 18px;
+            color: var(--ink-soft);
+            margin-top: 22px;
+            max-width: 46ch;
+            line-height: 1.65;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 14px;
+            margin-top: 36px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 24px;
+            border-radius: var(--radius-m);
+            font-size: 14.5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+            border: 1.5px solid transparent;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: var(--navy);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            box-shadow: var(--shadow-raised);
+            background: var(--navy-soft);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border-color: var(--line-strong);
+            color: var(--ink);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--navy);
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 28px;
+            margin-top: 48px;
+            flex-wrap: wrap;
+        }
+
+        .hero-meta-item {
+            font-size: 13px;
+            color: var(--ink-faint);
+        }
+
+        .hero-meta-item strong {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 22px;
+            color: var(--ink);
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        /* E-14 facsimile card */
+        .e14-card {
+            position: relative;
+            background: var(--paper-raised);
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-l);
+            box-shadow: var(--shadow-raised);
+            padding: 28px 24px;
+            transform: rotate(1.2deg);
+            font-family: var(--font-mono);
+            animation: e14-float 7s ease-in-out infinite;
+        }
+
+        @keyframes e14-float {
+
+            0%,
+            100% {
+                transform: rotate(1.2deg) translateY(0);
+            }
+
+            50% {
+                transform: rotate(1.2deg) translateY(-7px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .e14-card {
+                animation: none;
+            }
+        }
+
+        .e14-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid var(--ink);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .e14-head-title {
+            font-size: 11px;
+            letter-spacing: 0.05em;
+            color: var(--ink-faint);
+            text-transform: uppercase;
+        }
+
+        .e14-head-code {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-top: 2px;
+        }
+
+        .e14-stamp {
+            border: 1.5px solid var(--stamp-red);
+            color: var(--stamp-red);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            padding: 5px 9px;
+            border-radius: 3px;
+            transform: rotate(-4deg);
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .e14-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 11px 0;
+            border-bottom: 1px dashed var(--line-strong);
+            font-size: 13px;
+        }
+
+        .e14-row:last-child {
+            border-bottom: none;
+        }
+
+        .e14-row-label {
+            color: var(--ink-soft);
+        }
+
+        .e14-row-val {
+            font-weight: 600;
+            color: var(--ink);
+            font-size: 15px;
+        }
+
+        .e14-foot {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--line-strong);
+            font-size: 10.5px;
+            color: var(--ink-faint);
+            line-height: 1.6;
+        }
+
+        .e14-badge-row {
+            display: flex;
+            gap: 6px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .e14-mini-badge {
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: 20px;
+            background: var(--navy-tint);
+            color: var(--navy);
+            font-weight: 600;
+        }
+    </style>
+
+    <main id="main">
+        <section class="hero" id="top">
+            <div class="wrap hero-grid">
+                <div>
+                    <span class="eyebrow">Investigación basada en evidencia</span>
+                    <h1 class="hero-title">¿Cómo funciona realmente el software electoral de Colombia?</h1>
+                    <p class="hero-sub">Una investigación basada en auditorías, documentos oficiales, fallos judiciales
+                        y análisis técnicos sobre el sistema que transmite y consolida los resultados electorales — y
+                        sobre los límites reales de lo que ese software puede y no puede hacer.</p>
+                    <div class="hero-ctas">
+                        <a href="#proceso" class="btn btn-primary">
+                            Leer la investigación
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg>
+                        </a>
+                        <a href="#documentos" class="btn btn-ghost">Ver evidencias documentales</a>
+                    </div>
+                    <div class="hero-meta">
+                        <div class="hero-meta-item"><strong>1.412</strong>mesas con irregularidad probada (2014)</div>
+                        <div class="hero-meta-item"><strong>3</strong>copias físicas de cada E-14</div>
+                        <div class="hero-meta-item"><strong>0</strong>casos de fraude sistémico confirmado en auditorías
+                            recientes</div>
+                    </div>
+                </div>
+
+                <div class="e14-card" role="img" aria-label="Facsímil ilustrativo de un formulario E-14">
+                    <div class="e14-head">
+                        <div>
+                            <div class="e14-head-title">Formulario</div>
+                            <div class="e14-head-code">E-14</div>
+                        </div>
+                        <div class="e14-stamp">Acta física</div>
+                    </div>
+                    <div class="e14-row"><span class="e14-row-label">Mesa de votación</span><span
+                            class="e14-row-val">No. 047</span></div>
+                    <div class="e14-row"><span class="e14-row-label">Sufragantes</span><span
+                            class="e14-row-val">312</span></div>
+                    <div class="e14-row"><span class="e14-row-label">Jurados firmantes</span><span class="e14-row-val">6
+                            / 6</span></div>
+                    <div class="e14-row"><span class="e14-row-label">Testigos electorales</span><span
+                            class="e14-row-val">Presentes</span></div>
+                    <div class="e14-row"><span class="e14-row-label">Estado</span><span class="e14-row-val"
+                            style="color:var(--confirmed)">Diligenciada</span></div>
+                    <div class="e14-badge-row">
+                        <span class="e14-mini-badge">Copia transmisión</span>
+                        <span class="e14-mini-badge">Copia delegados</span>
+                        <span class="e14-mini-badge">Copia claveros</span>
+                    </div>
+                    <div class="e14-foot">El E-14 es diligenciado a mano por jurados ciudadanos tras el conteo físico de
+                        votos. Es la base legal de todo el proceso: el software solo transmite y consolida lo que aquí
+                        queda escrito.</div>
+                </div>
+            </div>
+        </section>
+        <style>
+            /* ============================================
+   TIMELINE (Contexto histórico)
+   ============================================ */
+            .timeline {
+                position: relative;
+                margin-top: 8px;
+            }
+
+            .timeline::before {
+                content: '';
+                position: absolute;
+                left: 19px;
+                top: 6px;
+                bottom: 6px;
+                width: 2px;
+                background: var(--line-strong);
+            }
+
+            @media (max-width:640px) {
+                .timeline::before {
+                    left: 15px;
+                }
+            }
+
+            .tl-item {
+                position: relative;
+                padding-left: 56px;
+                padding-bottom: 40px;
+            }
+
+            @media (max-width:640px) {
+                .tl-item {
+                    padding-left: 44px;
+                    padding-bottom: 32px;
+                }
+            }
+
+            .tl-item:last-child {
+                padding-bottom: 0;
+            }
+
+            .tl-dot {
+                position: absolute;
+                left: 0;
+                top: 2px;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: var(--paper-raised);
+                border: 2px solid var(--navy);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: var(--font-mono);
+                font-size: 11px;
+                font-weight: 700;
+                color: var(--navy);
+                z-index: 1;
+            }
+
+            @media (max-width:640px) {
+                .tl-dot {
+                    width: 32px;
+                    height: 32px;
+                    font-size: 9px;
+                }
+            }
+
+            .tl-year {
+                font-family: var(--font-mono);
+                font-size: 13px;
+                color: var(--navy);
+                font-weight: 600;
+                letter-spacing: 0.03em;
+            }
+
+            .tl-title {
+                font-size: 19px;
+                font-weight: 600;
+                color: var(--ink);
+                margin-top: 6px;
+                font-family: var(--font-display);
+            }
+
+            .tl-body {
+                font-size: 14.5px;
+                color: var(--ink-soft);
+                margin-top: 8px;
+                max-width: 62ch;
+                line-height: 1.65;
+            }
+
+            .tl-tags {
+                display: flex;
+                gap: 8px;
+                margin-top: 12px;
+                flex-wrap: wrap;
+            }
+
+            .tl-tag {
+                font-size: 11.5px;
+                padding: 4px 10px;
+                border-radius: 20px;
+                background: var(--navy-tint);
+                color: var(--navy);
+                font-weight: 600;
+            }
+
+            /* ============================================
+   PROCESS CHAIN (Cadena de custodia)
+   ============================================ */
+            .chain {
+                display: flex;
+                flex-direction: column;
+                gap: 0;
+                margin-top: 16px;
+            }
+
+            .chain-link {
+                display: grid;
+                grid-template-columns: 64px 1fr;
+                gap: 24px;
+                position: relative;
+            }
+
+            .chain-link:not(:last-child)::after {
+                content: '';
+                position: absolute;
+                left: 31px;
+                top: 64px;
+                bottom: -8px;
+                width: 2px;
+                background: repeating-linear-gradient(to bottom, var(--line-strong) 0 6px, transparent 6px 12px);
+            }
+
+            .chain-num {
+                width: 64px;
+                height: 64px;
+                border-radius: 50%;
+                background: var(--paper-raised);
+                border: 1.5px solid var(--line-strong);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                color: var(--navy);
+            }
+
+            .chain-link.is-human .chain-num {
+                border-color: var(--navy);
+                background: var(--navy-tint);
+            }
+
+            .chain-num svg {
+                width: 26px;
+                height: 26px;
+            }
+
+            .chain-content {
+                background: var(--paper-raised);
+                border: 1px solid var(--line);
+                border-radius: var(--radius-l);
+                padding: 24px 26px;
+                margin-bottom: 24px;
+                box-shadow: var(--shadow-card);
+            }
+
+            .chain-content-head {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .chain-title {
+                font-family: var(--font-display);
+                font-size: 19px;
+                font-weight: 600;
+            }
+
+            .chain-flag {
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+                padding: 4px 10px;
+                border-radius: 20px;
+                white-space: nowrap;
+            }
+
+            .flag-human {
+                background: var(--navy-tint);
+                color: var(--navy);
+            }
+
+            .flag-software {
+                background: var(--nodata-tint);
+                color: var(--nodata);
+            }
+
+            .chain-desc {
+                font-size: 14.5px;
+                color: var(--ink-soft);
+                margin-top: 10px;
+                line-height: 1.65;
+                max-width: 64ch;
+            }
+        </style>
+
+        <section id="contexto">
+            <div class="wrap">
+                <div class="sec-head">
+                    <span class="eyebrow">Sección 1 — Contexto</span>
+                    <h2 class="sec-title">Quién ha construido el sistema, y desde cuándo</h2>
+                    <p class="sec-kicker">Colombia no tiene voto electrónico. Lo que existe es un sistema de logística,
+                        impresión, transmisión y consolidación operado en buena parte por contratistas privados desde
+                        hace más de tres décadas.</p>
+                </div>
+
+                <div class="timeline">
+                    <div class="tl-item">
+                        <div class="tl-dot">90s</div>
+                        <div class="tl-year">Década de 1990</div>
+                        <div class="tl-title">Origen del negocio de impresión de valores</div>
+                        <p class="tl-body">Thomas Greg &amp; Sons, fundada por la familia Bautista (herederos de
+                            Gregorio Bautista), se consolida como impresor de documentos de seguridad: cédulas y, más
+                            adelante, pasaportes.</p>
+                        <div class="tl-tags"><span class="tl-tag">Thomas Greg &amp; Sons</span><span
+                                class="tl-tag">Documentos de identidad</span></div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-dot">00s</div>
+                        <div class="tl-year">2000s</div>
+                        <div class="tl-title">Entrada a la logística electoral</div>
+                        <p class="tl-body">El Estado, con capacidad técnica limitada, empieza a contratar consorcios
+                            privados para kits electorales, impresión de material y, progresivamente, sistemas de
+                            transmisión de resultados preliminares.</p>
+                        <div class="tl-tags"><span class="tl-tag">Licitación pública</span><span
+                                class="tl-tag">Disproel</span></div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-dot">10-14</div>
+                        <div class="tl-year">2010 – 2014</div>
+                        <div class="tl-title">Consolidación de contratos grandes</div>
+                        <p class="tl-body">Uniones temporales lideradas por Thomas Greg concentran buena parte de la
+                            logística e informática de preconteo. Grupo ASD entra como operador de sistematización de
+                            datos.</p>
+                        <div class="tl-tags"><span class="tl-tag">Grupo ASD</span><span class="tl-tag">Concentración
+                                contractual</span></div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-dot">2018</div>
+                        <div class="tl-year">2018</div>
+                        <div class="tl-title">Fallo del Consejo de Estado (elecciones 2014)</div>
+                        <p class="tl-body">La Sala Plena declara irregularidades probadas en 1.412 mesas (~236.000
+                            votos): registros de auditoría («logs») anómalos y destrucción de material que impidió una
+                            verificación completa. El fallo exhorta a mejorar la trazabilidad, sin prohibir la
+                            contratación privada.</p>
+                        <div class="tl-tags"><span class="tl-tag">Caso MIRA 2014</span><span
+                                class="tl-tag">Irregularidad probada</span></div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-dot">22</div>
+                        <div class="tl-year">2022</div>
+                        <div class="tl-title">El Estado adquiere participación en Indra</div>
+                        <p class="tl-body">El sistema de escrutinio nacional pasa parcialmente a manejo estatal a través
+                            de la adquisición de Indra, reduciendo —aunque no eliminando— la dependencia de un solo
+                            operador privado.</p>
+                        <div class="tl-tags"><span class="tl-tag">Indra</span><span class="tl-tag">Escrutinio
+                                nacional</span></div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-dot">26</div>
+                        <div class="tl-year">2026</div>
+                        <div class="tl-title">Contrato UT ILE 2026 y nuevas auditorías</div>
+                        <p class="tl-body">La Unión Temporal Integración Logística Electoral —con Thomas Greg como socio
+                            mayoritario— recibe un contrato de aproximadamente 2,1 billones de pesos. En paralelo,
+                            partidos, CAPEL y misiones internacionales auditan código fuente y simulacros antes de la
+                            jornada.</p>
+                        <div class="tl-tags"><span class="tl-tag">UT ILE 2026</span><span class="tl-tag">Auditoría de
+                                código fuente</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="proceso">
+            <div class="wrap">
+                <div class="sec-head">
+                    <span class="eyebrow">Sección 2 — El sistema, paso a paso</span>
+                    <h2 class="sec-title">Del ciudadano al resultado oficial</h2>
+                    <p class="sec-kicker">Cada eslabón de esta cadena tiene un responsable identificable. La distinción
+                        más importante: cuáles pasos son humanos y físicos, y cuáles son digitales.</p>
+                </div>
+
+                <div class="chain" id="chainContainer">
+                    <!-- JS-populated via data, see script section -->
+                </div>
+            </div>
+        </section>
+        <style>
+            /* ============================================
+   COMPARISON (Sí hace / No hace)
+   ============================================ */
+            .compare-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+                margin-top: 8px;
+            }
+
+            @media (max-width:760px) {
+                .compare-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .compare-col {
+                border-radius: var(--radius-l);
+                padding: 28px 26px;
+            }
+
+            .compare-col.yes {
+                background: var(--confirmed-tint);
+                border: 1px solid color-mix(in srgb, var(--confirmed) 30%, transparent);
+            }
+
+            .compare-col.no {
+                background: var(--stamp-red-tint);
+                border: 1px solid color-mix(in srgb, var(--stamp-red) 25%, transparent);
+            }
+
+            .compare-head {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 18px;
+            }
+
+            .compare-head svg {
+                width: 22px;
+                height: 22px;
+                flex-shrink: 0;
+            }
+
+            .compare-col.yes .compare-head svg,
+            .compare-col.yes .compare-head h3 {
+                color: var(--confirmed);
+            }
+
+            .compare-col.no .compare-head svg,
+            .compare-col.no .compare-head h3 {
+                color: var(--stamp-red);
+            }
+
+            .compare-head h3 {
+                font-size: 18px;
+            }
+
+            .compare-list {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .compare-list li {
+                display: flex;
+                gap: 12px;
+                align-items: flex-start;
+                font-size: 14.5px;
+                color: var(--ink-soft);
+                line-height: 1.6;
+                background: var(--paper-raised);
+                padding: 14px 16px;
+                border-radius: var(--radius-m);
+                border: 1px solid var(--line);
+            }
+
+            .compare-list li svg {
+                width: 17px;
+                height: 17px;
+                flex-shrink: 0;
+                margin-top: 2px;
+            }
+
+            .compare-col.yes .compare-list li svg {
+                color: var(--confirmed);
+            }
+
+            .compare-col.no .compare-list li svg {
+                color: var(--stamp-red);
+            }
+
+            .compare-list li strong {
+                color: var(--ink);
+                display: block;
+                font-weight: 600;
+                margin-bottom: 2px;
+            }
+
+            /* ============================================
+   CENSO (infografía)
+   ============================================ */
+            .censo-grid {
+                display: grid;
+                grid-template-columns: 1.1fr 0.9fr;
+                gap: 48px;
+                align-items: start;
+                margin-top: 8px;
+            }
+
+            @media (max-width:880px) {
+                .censo-grid {
+                    grid-template-columns: 1fr;
+                    gap: 36px;
+                }
+            }
+
+            .censo-layers {
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .censo-layer {
+                border: 1px solid var(--line);
+                border-radius: var(--radius-l);
+                padding: 20px 22px;
+                background: var(--paper-raised);
+                box-shadow: var(--shadow-card);
+                position: relative;
+            }
+
+            .censo-layer-tag {
+                font-family: var(--font-mono);
+                font-size: 11px;
+                color: var(--navy);
+                font-weight: 600;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+            }
+
+            .censo-layer-title {
+                font-family: var(--font-display);
+                font-size: 17px;
+                font-weight: 600;
+                margin-top: 6px;
+            }
+
+            .censo-layer-desc {
+                font-size: 13.5px;
+                color: var(--ink-soft);
+                margin-top: 6px;
+                line-height: 1.6;
+            }
+
+            .censo-arrow {
+                display: flex;
+                justify-content: center;
+                color: var(--ink-faint);
+                margin: -2px 0;
+            }
+
+            .censo-arrow svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .censo-side {
+                background: var(--navy-tint);
+                border-radius: var(--radius-l);
+                padding: 26px 24px;
+            }
+
+            .censo-side h4 {
+                font-size: 16px;
+                color: var(--navy);
+                margin-bottom: 14px;
+                font-family: var(--font-display);
+            }
+
+            .censo-faq {
+                border-top: 1px solid color-mix(in srgb, var(--navy) 20%, transparent);
+                padding: 14px 0;
+            }
+
+            .censo-faq:first-of-type {
+                border-top: none;
+                padding-top: 0;
+            }
+
+            .censo-faq dt {
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--ink);
+                margin-bottom: 6px;
+            }
+
+            .censo-faq dd {
+                font-size: 13.5px;
+                color: var(--ink-soft);
+                line-height: 1.6;
+            }
+        </style>
+
+        <section id="conteo">
+            <div class="wrap">
+                <div class="sec-head">
+                    <span class="eyebrow">Sección 3 — La pregunta central</span>
+                    <h2 class="sec-title">¿El software cuenta los votos?</h2>
+                    <p class="sec-kicker">No. El conteo es un acto humano y físico que ocurre en la mesa, antes de que
+                        cualquier sistema digital intervenga. Esto es lo que el software efectivamente hace — y lo que
+                        no.</p>
+                </div>
+
+                <div class="compare-grid">
+                    <div class="compare-col yes">
+                        <div class="compare-head">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                stroke-linecap="round">
+                                <path d="M20 6L9 17l-5-5" />
+                            </svg>
+                            <h3>Lo que sí hace</h3>
+                        </div>
+                        <ul class="compare-list">
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round">
+                                    <path d="M20 6L9 17l-5-5" />
+                                </svg>
+                                <div><strong>Recibe datos ya consolidados</strong>Las sumas que los jurados escribieron
+                                    a mano en el E-14, tras el conteo físico.</div>
+                            </li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round">
+                                    <path d="M20 6L9 17l-5-5" />
+                                </svg>
+                                <div><strong>Consolida información</strong>Suma los resultados de miles de mesas para
+                                    producir totales agregados.</div>
+                            </li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round">
+                                    <path d="M20 6L9 17l-5-5" />
+                                </svg>
+                                <div><strong>Transmite resultados</strong>Envía la información digitalizada desde los
+                                    puestos de votación a los servidores centrales.</div>
+                            </li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round">
+                                    <path d="M20 6L9 17l-5-5" />
+                                </svg>
+                                <div><strong>Publica el preconteo</strong>Divulga resultados preliminares la noche
+                                    electoral, con fines informativos, no jurídicos.</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="compare-col no">
+                        <div class="compare-head">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                stroke-linecap="round">
+                                <path d="M18 6L6 18M6 6l12 12" />
+                            </svg>
+                            <h3>Lo que no hace</h3>
+                        </div>
+                        <ul class="compare-list">
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round">
+                                    <path d="M18 6L6 18M6 6l12 12" />
+                                </svg>
+                                <div><strong>No marca votos</strong>No hay urna electrónica ni tarjetón digital: el voto
+                                    sigue siendo en papel.</div>
+                            </li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round">
+                                    <path d="M18 6L6 18M6 6l12 12" />
+                                </svg>
+                                <div><strong>No reemplaza el formulario físico</strong>El E-14 en papel sigue siendo la
+                                    fuente legal; el dato digital no tiene valor sin él.</div>
+                            </li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round">
+                                    <path d="M18 6L6 18M6 6l12 12" />
+                                </svg>
+                                <div><strong>No emite el resultado oficial por sí solo</strong>Solo lo certifican las
+                                    comisiones escrutadoras, en audiencia pública.</div>
+                            </li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round">
+                                    <path d="M18 6L6 18M6 6l12 12" />
+                                </svg>
+                                <div><strong>No elimina los controles legales</strong>Testigos, reclamaciones, recuentos
+                                    y revisión judicial siguen operando sobre el dato digital.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="censo">
+            <div class="wrap">
+                <div class="sec-head">
+                    <span class="eyebrow">Sección 4 — Una distinción frecuentemente confundida</span>
+                    <h2 class="sec-title">El censo electoral no es el software de resultados</h2>
+                    <p class="sec-kicker">Son tres capas distintas, administradas con lógicas distintas. Confundirlas es
+                        la base de varias acusaciones que no resisten el detalle técnico.</p>
+                </div>
+
+                <div class="censo-grid">
+                    <div class="censo-layers">
+                        <div class="censo-layer">
+                            <div class="censo-layer-tag">Capa 1</div>
+                            <div class="censo-layer-title">Base de identificación (cédulas)</div>
+                            <div class="censo-layer-desc">Registro de identidad de todos los ciudadanos colombianos. Es
+                                la fuente primaria de la que se nutre el censo electoral.</div>
+                        </div>
+                        <div class="censo-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 5v14M19 12l-7 7-7-7" />
+                            </svg></div>
+                        <div class="censo-layer">
+                            <div class="censo-layer-tag">Capa 2</div>
+                            <div class="censo-layer-title">Censo electoral</div>
+                            <div class="censo-layer-desc">Lista de ciudadanos habilitados para votar, asignados a un
+                                puesto y mesa específicos. Se cierra meses antes de la elección y lo administra
+                                directamente la Registraduría.</div>
+                        </div>
+                        <div class="censo-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 5v14M19 12l-7 7-7-7" />
+                            </svg></div>
+                        <div class="censo-layer">
+                            <div class="censo-layer-tag">Capa 3</div>
+                            <div class="censo-layer-title">Software de preconteo / escrutinio</div>
+                            <div class="censo-layer-desc">Consulta puntualmente el censo para validaciones (por ejemplo,
+                                confirmar a qué mesa pertenece un puesto), pero no lo contiene de forma íntegra ni lo
+                                modifica como parte de su función.</div>
+                        </div>
+                    </div>
+
+                    <div class="censo-side">
+                        <h4>Preguntas frecuentes</h4>
+                        <dl>
+                            <div class="censo-faq">
+                                <dt>¿El software "tiene" el censo completo?</dt>
+                                <dd>No de forma íntegra. Lo consulta para validaciones puntuales; el censo en sí lo
+                                    administra la Registraduría de forma independiente.</dd>
+                            </div>
+                            <div class="censo-faq">
+                                <dt>¿Pueden agregarse cédulas al censo sin control?</dt>
+                                <dd>Los cambios al censo siguen procesos administrativos documentados (depuración,
+                                    nuevos inscritos, cambios de domicilio). La Registraduría niega modificaciones ad
+                                    hoc fuera de esos procesos.</dd>
+                            </div>
+                            <div class="censo-faq">
+                                <dt>¿Quién audita el censo?</dt>
+                                <dd>Partidos políticos, la Procuraduría y misiones de observación tienen acceso a
+                                    auditar las listas y los cambios reportados antes del cierre.</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <style>
+            /* ============================================
+   FACT-CHECK CARDS (Denuncias)
+   ============================================ */
+            .fc-list {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                margin-top: 8px;
+            }
+
+            .fc-card {
+                border: 1px solid var(--line);
+                border-radius: var(--radius-l);
+                background: var(--paper-raised);
+                box-shadow: var(--shadow-card);
+                overflow: hidden;
+            }
+
+            .fc-trigger {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+                padding: 22px 24px;
+                background: none;
+                border: none;
+                text-align: left;
+            }
+
+            .fc-trigger-left {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                flex: 1;
+                min-width: 0;
+            }
+
+            .fc-status {
+                flex-shrink: 0;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.03em;
+                text-transform: uppercase;
+                padding: 6px 12px;
+                border-radius: 20px;
+                white-space: nowrap;
+            }
+
+            .status-confirmado {
+                background: var(--confirmed-tint);
+                color: var(--confirmed);
+            }
+
+            .status-parcial {
+                background: var(--partial-tint);
+                color: var(--partial);
+            }
+
+            .status-sinevidencia {
+                background: var(--nodata-tint);
+                color: var(--nodata);
+            }
+
+            .status-falso {
+                background: var(--stamp-red-tint);
+                color: var(--stamp-red);
+            }
+
+            .fc-trigger-title {
+                font-size: 16px;
+                font-weight: 600;
+                color: var(--ink);
+                font-family: var(--font-display);
+            }
+
+            .fc-chevron {
+                flex-shrink: 0;
+                color: var(--ink-faint);
+                transition: transform var(--transition);
+            }
+
+            .fc-chevron svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            .fc-card.open .fc-chevron {
+                transform: rotate(180deg);
+            }
+
+            .fc-panel {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height var(--transition);
+            }
+
+            .fc-card.open .fc-panel {
+                max-height: 2400px;
+            }
+
+            .fc-panel-inner {
+                padding: 0 24px 26px;
+                border-top: 1px solid var(--line);
+                padding-top: 20px;
+            }
+
+            .fc-row {
+                margin-bottom: 16px;
+            }
+
+            .fc-row:last-child {
+                margin-bottom: 0;
+            }
+
+            .fc-row-label {
+                font-family: var(--font-mono);
+                font-size: 11px;
+                letter-spacing: 0.05em;
+                text-transform: uppercase;
+                color: var(--navy);
+                font-weight: 600;
+                margin-bottom: 6px;
+                display: block;
+            }
+
+            .fc-row-text {
+                font-size: 14.5px;
+                color: var(--ink-soft);
+                line-height: 1.65;
+            }
+
+            .fc-source-tag {
+                display: inline-block;
+                font-size: 12px;
+                background: var(--navy-tint);
+                color: var(--navy);
+                padding: 3px 9px;
+                border-radius: 14px;
+                margin-top: 6px;
+                font-weight: 600;
+            }
+        </style>
+
+        <section id="denuncias">
+            <div class="wrap">
+                <div class="sec-head">
+                    <span class="eyebrow">Sección 5 — Verificación de denuncias</span>
+                    <h2 class="sec-title">Las acusaciones más conocidas, una por una</h2>
+                    <p class="sec-kicker">Cada denuncia se evalúa con la misma vara: qué se afirmó, qué evidencia
+                        existe, qué respondieron las autoridades, y qué concluyeron las auditorías independientes. Haz
+                        clic para expandir cada caso.</p>
+                </div>
+
+                <div class="fc-list" id="fcList">
+                    <!-- populated by JS from data -->
+                </div>
+            </div>
+        </section>
+        <style>
+            /* ============================================
+   AUDIT TIMELINE
+   ============================================ */
+            .audit-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+                margin-top: 8px;
+            }
+
+            @media (max-width:760px) {
+                .audit-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .audit-card {
+                border: 1px solid var(--line);
+                border-radius: var(--radius-l);
+                padding: 22px 22px;
+                background: var(--paper-raised);
+                box-shadow: var(--shadow-card);
+                cursor: pointer;
+                transition: border-color var(--transition);
+            }
+
+            .audit-card:hover {
+                border-color: var(--navy);
+            }
+
+            .audit-card-head {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .audit-org {
+                font-family: var(--font-mono);
+                font-size: 11px;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+                color: var(--navy);
+                font-weight: 700;
+            }
+
+            .audit-plus {
+                color: var(--ink-faint);
+                transition: transform var(--transition);
+                flex-shrink: 0;
+            }
+
+            .audit-plus svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .audit-card.open .audit-plus {
+                transform: rotate(45deg);
+            }
+
+            .audit-title {
+                font-family: var(--font-display);
+                font-size: 17px;
+                font-weight: 600;
+                margin-top: 8px;
+            }
+
+            .audit-detail {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height var(--transition);
+            }
+
+            .audit-card.open .audit-detail {
+                max-height: 400px;
+            }
+
+            .audit-detail-inner {
+                padding-top: 14px;
+                font-size: 14px;
+                color: var(--ink-soft);
+                line-height: 1.65;
+            }
+
+            /* ============================================
+   VERIFICATION TABLE
+   ============================================ */
+            .table-controls {
+                display: flex;
+                gap: 12px;
+                margin-bottom: 20px;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .search-box {
+                position: relative;
+                flex: 1;
+                min-width: 220px;
+                max-width: 360px;
+            }
+
+            .search-box svg {
+                position: absolute;
+                left: 14px;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 16px;
+                height: 16px;
+                color: var(--ink-faint);
+            }
+
+            .search-box input {
+                width: 100%;
+                padding: 10px 14px 10px 38px;
+                border-radius: var(--radius-m);
+                border: 1px solid var(--line-strong);
+                background: var(--paper-raised);
+                color: var(--ink);
+                font-size: 14px;
+                font-family: var(--font-body);
+            }
+
+            .search-box input:focus {
+                outline: 2px solid var(--navy);
+                outline-offset: 1px;
+            }
+
+            .filter-chips {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .filter-chip {
+                font-size: 12.5px;
+                font-weight: 600;
+                padding: 7px 14px;
+                border-radius: 20px;
+                border: 1px solid var(--line-strong);
+                background: var(--paper-raised);
+                color: var(--ink-soft);
+                transition: all var(--transition);
+            }
+
+            .filter-chip.active {
+                background: var(--navy);
+                color: #fff;
+                border-color: var(--navy);
+            }
+
+            .verif-table-wrap {
+                border: 1px solid var(--line);
+                border-radius: var(--radius-l);
+                overflow: hidden;
+                box-shadow: var(--shadow-card);
+            }
+
+            table.verif-table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            .verif-table thead th {
+                text-align: left;
+                font-family: var(--font-mono);
+                font-size: 11.5px;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+                color: var(--ink-faint);
+                padding: 14px 18px;
+                background: var(--navy-tint);
+                font-weight: 600;
+            }
+
+            .verif-table tbody tr {
+                border-top: 1px solid var(--line);
+                transition: background var(--transition);
+            }
+
+            .verif-table tbody tr:hover {
+                background: color-mix(in srgb, var(--navy-tint) 50%, transparent);
+            }
+
+            .verif-table td {
+                padding: 16px 18px;
+                font-size: 14px;
+                color: var(--ink-soft);
+                vertical-align: top;
+            }
+
+            .verif-table td.claim-cell {
+                color: var(--ink);
+                font-weight: 500;
+                max-width: 260px;
+            }
+
+            .verdict-pill {
+                display: inline-block;
+                font-size: 11.5px;
+                font-weight: 700;
+                padding: 5px 11px;
+                border-radius: 16px;
+                white-space: nowrap;
+            }
+
+            .no-results {
+                padding: 48px 24px;
+                text-align: center;
+                color: var(--ink-faint);
+                font-size: 14px;
+            }
+
+            @media (max-width:760px) {
+                .verif-table thead {
+                    display: none;
+                }
+
+                .verif-table tbody tr {
+                    display: block;
+                    padding: 16px 18px;
+                }
+
+                .verif-table td {
+                    display: block;
+                    padding: 6px 0;
+                }
+
+                .verif-table td.claim-cell {
+                    font-size: 15px;
+                    margin-bottom: 4px;
+                }
+
+                .verif-table td::before {
+                    content: attr(data-label);
+                    display: block;
+                    font-family: var(--font-mono);
+                    font-size: 10px;
+                    text-transform: uppercase;
+                    color: var(--ink-faint);
+                    margin-bottom: 3px;
+                    letter-spacing: 0.03em;
+                }
+            }
+        </style>
+
+        <section id="auditorias">
+            <div class="wrap">
+                <div class="sec-head">
+                    <span class="eyebrow">Sección 6 — Quién ha mirado por dentro el sistema</span>
+                    <h2 class="sec-title">Auditorías y observación electoral</h2>
+                    <p class="sec-kicker">Ningún organismo opera en el vacío: partidos, observadores internacionales y
+                        auditores técnicos han revisado distintas capas del proceso. Haz clic en cada tarjeta para ver
+                        el detalle.</p>
+                </div>
+                <div class="audit-grid" id="auditGrid">
+                    <!-- populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <section id="tabla">
+            <div class="wrap">
+                <div class="sec-head">
+                    <span class="eyebrow">Sección 7 — Verificación</span>
+                    <h2 class="sec-title">Afirmaciones comunes, evaluadas una por una</h2>
+                    <p class="sec-kicker">Una tabla de verificación con buscador y filtros por veredicto, para que cada
+                        afirmación pueda revisarse de forma independiente.</p>
+                </div>
+
+                <div class="table-controls">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="M21 21l-4.35-4.35" />
+                        </svg>
+                        <input type="text" id="verifSearch" placeholder="Buscar una afirmación...">
+                    </div>
+                    <div class="filter-chips" id="verifFilters">
+                        <button class="filter-chip active" data-filter="todos">Todos</button>
+                        <button class="filter-chip" data-filter="verdadero">Verdadero</button>
+                        <button class="filter-chip" data-filter="parcial">Parcial</button>
+                        <button class="filter-chip" data-filter="falso">Falso</button>
+                        <button class="filter-chip" data-filter="hipotesis">Sin evidencia concluyente</button>
+                    </div>
+                </div>
+
+                <div class="verif-table-wrap">
+                    <table class="verif-table">
+                        <thead>
+                            <tr>
+                                <th>Afirmación</th>
+                                <th>Evidencia</th>
+                                <th>Veredicto</th>
+                            </tr>
+                        </thead>
+                        <tbody id="verifBody">
+                            <!-- populated by JS -->
+                        </tbody>
+                    </table>
+                    <div class="no-results" id="noResults" style="display:none;">No se encontraron afirmaciones con ese
+                        criterio.</div>
+                </div>
+            </div>
+        </section>
+        <style>
+            /* ============================================
+   DOCUMENT LIBRARY
+   ============================================ */
+            .doc-controls {
+                display: flex;
+                gap: 12px;
+                margin-bottom: 24px;
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+
+            .doc-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+            }
+
+            @media (max-width:920px) {
+                .doc-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+
+            @media (max-width:640px) {
+                .doc-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .doc-card {
+                border: 1px solid var(--line);
+                border-radius: var(--radius-l);
+                padding: 20px;
+                background: var(--paper-raised);
+                box-shadow: var(--shadow-card);
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                transition: border-color var(--transition), transform var(--transition);
+            }
+
+            .doc-card:hover {
+                border-color: var(--navy);
+                transform: translateY(-2px);
+            }
+
+            .doc-card-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .doc-icon {
+                width: 36px;
+                height: 36px;
+                border-radius: var(--radius-s);
+                background: var(--navy-tint);
+                color: var(--navy);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            .doc-icon svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .doc-cat {
+                font-family: var(--font-mono);
+                font-size: 10px;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+                color: var(--ink-faint);
+                font-weight: 600;
+            }
+
+            .doc-title {
+                font-size: 14.5px;
+                font-weight: 600;
+                color: var(--ink);
+                line-height: 1.4;
+                font-family: var(--font-body);
+            }
+
+            .doc-desc {
+                font-size: 13px;
+                color: var(--ink-soft);
+                line-height: 1.55;
+            }
+
+            .doc-source {
+                font-size: 12px;
+                color: var(--navy);
+                font-weight: 600;
+                margin-top: auto;
+            }
+
+            /* ============================================
+   CONCLUSIONS
+   ============================================ */
+            .concl-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+                margin-top: 8px;
+            }
+
+            @media (max-width:760px) {
+                .concl-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .concl-card {
+                border-radius: var(--radius-l);
+                padding: 26px;
+                border: 1px solid var(--line);
+                background: var(--paper-raised);
+                box-shadow: var(--shadow-card);
+            }
+
+            .concl-card h4 {
+                font-size: 16px;
+                margin-bottom: 14px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .concl-card h4 svg {
+                width: 19px;
+                height: 19px;
+                flex-shrink: 0;
+            }
+
+            .concl-list {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .concl-list li {
+                font-size: 14px;
+                color: var(--ink-soft);
+                line-height: 1.6;
+                padding-left: 18px;
+                position: relative;
+            }
+
+            .concl-list li::before {
+                content: '—';
+                position: absolute;
+                left: 0;
+                color: var(--ink-faint);
+            }
+
+            .concl-banner {
+                margin-top: 24px;
+                background: var(--navy);
+                color: #fff;
+                border-radius: var(--radius-l);
+                padding: 32px 30px;
+                display: grid;
+                grid-template-columns: 1fr auto;
+                gap: 24px;
+                align-items: center;
+            }
+
+            @media (max-width:680px) {
+                .concl-banner {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .concl-banner p {
+                font-size: 15px;
+                line-height: 1.65;
+                opacity: 0.92;
+            }
+
+            .concl-banner-stats {
+                display: flex;
+                gap: 28px;
+            }
+
+            .concl-banner-stat strong {
+                display: block;
+                font-family: var(--font-mono);
+                font-size: 26px;
+                font-weight: 500;
+            }
+
+            .concl-banner-stat span {
+                font-size: 11.5px;
+                opacity: 0.8;
+            }
+
+            /* ============================================
+   FOOTER
+   ============================================ */
+            footer {
+                padding: 56px 0 40px;
+            }
+
+            .footer-grid {
+                display: flex;
+                justify-content: space-between;
+                gap: 32px;
+                flex-wrap: wrap;
+            }
+
+            .footer-brand {
+                max-width: 380px;
+            }
+
+            .footer-brand .brand {
+                margin-bottom: 14px;
+            }
+
+            .footer-brand p {
+                font-size: 13.5px;
+                color: var(--ink-faint);
+                line-height: 1.6;
+            }
+
+            .footer-cols {
+                display: flex;
+                gap: 48px;
+                flex-wrap: wrap;
+            }
+
+            .footer-col h5 {
+                font-size: 12px;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+                color: var(--ink-faint);
+                margin-bottom: 14px;
+                font-family: var(--font-mono);
+                font-weight: 600;
+            }
+
+            .footer-col a {
+                display: block;
+                font-size: 13.5px;
+                color: var(--ink-soft);
+                text-decoration: none;
+                margin-bottom: 10px;
+            }
+
+            .footer-col a:hover {
+                color: var(--navy);
+            }
+
+            .footer-bottom {
+                margin-top: 40px;
+                padding-top: 24px;
+                border-top: 1px solid var(--line);
+                font-size: 12.5px;
+                color: var(--ink-faint);
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+        </style>
+
+        <section id="documentos">
+            <div class="wrap">
+                <div class="sec-head">
+                    <span class="eyebrow">Sección 8 — Biblioteca documental</span>
+                    <h2 class="sec-title">Las fuentes, abiertas para verificación</h2>
+                    <p class="sec-kicker">Cada afirmación de esta investigación se apoya en un documento identificable.
+                        Aquí puedes buscarlos y filtrarlos por tipo.</p>
+                </div>
+
+                <div class="doc-controls">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="M21 21l-4.35-4.35" />
+                        </svg>
+                        <input type="text" id="docSearch" placeholder="Buscar un documento...">
+                    </div>
+                    <div class="filter-chips" id="docFilters">
+                        <button class="filter-chip active" data-filter="todos">Todos</button>
+                        <button class="filter-chip" data-filter="auditoria">Auditorías</button>
+                        <button class="filter-chip" data-filter="informe">Informes técnicos</button>
+                        <button class="filter-chip" data-filter="sentencia">Sentencias</button>
+                        <button class="filter-chip" data-filter="comunicado">Comunicados</button>
+                        <button class="filter-chip" data-filter="prensa">Prensa</button>
+                    </div>
+                </div>
+
+                <div class="doc-grid" id="docGrid">
+                    <!-- populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <section id="conclusiones">
+            <div class="wrap">
+                <div class="sec-head">
+                    <span class="eyebrow">Sección 9 — Síntesis</span>
+                    <h2 class="sec-title">Lo que la evidencia muestra, y lo que no</h2>
+                    <p class="sec-kicker">Un sistema híbrido —manual y digital— con múltiples capas de verificación
+                        física, que no depende exclusivamente de ningún software para producir un resultado.</p>
+                </div>
+
+                <div class="concl-grid">
+                    <div class="concl-card">
+                        <h4 style="color:var(--confirmed)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round">
+                                <path d="M20 6L9 17l-5-5" />
+                            </svg>Lo que la evidencia demuestra</h4>
+                        <ul class="concl-list">
+                            <li>El conteo de votos es un acto humano, físico y verificable en cada mesa, antes de
+                                cualquier intervención digital.</li>
+                            <li>El resultado oficial lo certifican comisiones escrutadoras en audiencia pública, no un
+                                sistema informático.</li>
+                            <li>Hubo irregularidades reales y probadas judicialmente en 2014 (caso MIRA): logs anómalos
+                                y destrucción de material.</li>
+                            <li>Existe concentración contractual relevante en pocas empresas, lo cual es un riesgo de
+                                opacidad legítimo y documentado.</li>
+                        </ul>
+                    </div>
+                    <div class="concl-card">
+                        <h4 style="color:var(--stamp-red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round">
+                                <path d="M18 6L6 18M6 6l12 12" />
+                            </svg>Lo que la evidencia no demuestra</h4>
+                        <ul class="concl-list">
+                            <li>No hay evidencia forense pública de fraude sistémico a escala nacional en elecciones
+                                recientes.</li>
+                            <li>No está demostrado que el software pueda alterar de forma masiva e indetectable un
+                                resultado, dado el número de controles físicos independientes.</li>
+                            <li>Las denuncias sobre cambios irregulares en el censo en 2026 no han sido sustentadas con
+                                evidencia forense concluyente en las auditorías revisadas.</li>
+                            <li>La existencia de vulnerabilidades puntuales en 2014 no equivale, por sí sola, a fraude
+                                sistémico continuado.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="concl-banner">
+                    <p>El sistema colombiano combina conteo físico, múltiples copias del E-14, audiencias públicas de
+                        escrutinio, testigos electorales, cadena de custodia y auditorías cruzadas. Ningún eslabón
+                        digital opera sin un respaldo físico verificable — lo que no excluye la necesidad de seguir
+                        fortaleciendo la trazabilidad, la auditoría independiente y la pluralidad de contratistas.</p>
+                    <div class="concl-banner-stats">
+                        <div class="concl-banner-stat"><strong>8+</strong><span>controles físicos y legales</span></div>
+                        <div class="concl-banner-stat"><strong>3</strong><span>copias por cada acta E-14</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true">E14</span><span>El
+                            expediente del voto</span></a>
+                    <p>Portal informativo basado en evidencia sobre el sistema electoral colombiano. No representa a
+                        ningún partido, candidato o entidad oficial. Construido con fines periodísticos y educativos a
+                        partir de fuentes públicas verificables.</p>
+                </div>
+                <div class="footer-cols">
+                    <div class="footer-col">
+                        <h5>Investigación</h5>
+                        <a href="#proceso">El proceso electoral</a>
+                        <a href="#conteo">¿Cuenta votos?</a>
+                        <a href="#censo">Censo electoral</a>
+                        <a href="#denuncias">Denuncias</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Evidencia</h5>
+                        <a href="#auditorias">Auditorías</a>
+                        <a href="#tabla">Tabla de verificación</a>
+                        <a href="#documentos">Biblioteca documental</a>
+                        <a href="#conclusiones">Conclusiones</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 DEEP POLITICO. Contenido con fines informativos.</span>
+                <span>Fuentes: Registraduría Nacional, Consejo de Estado, MOE, OEA, medios verificados.</span>
+            </div>
+        </div>
+    </footer>
+    <script>
+        /* ============================================
+           THEME TOGGLE
+           ============================================ */
+        (function () {
+            const root = document.documentElement;
+            const stored = null; // no localStorage per artifact constraints; default to system preference
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            let theme = prefersDark ? 'dark' : 'light';
+            root.setAttribute('data-theme', theme);
+
+            const toggle = document.getElementById('themeToggle');
+            const iconSun = document.getElementById('iconSun');
+            const iconMoon = document.getElementById('iconMoon');
+
+            function applyIcon() {
+                if (theme === 'dark') { iconSun.style.display = 'none'; iconMoon.style.display = 'block'; }
+                else { iconSun.style.display = 'block'; iconMoon.style.display = 'none'; }
+            }
+            applyIcon();
+
+            toggle.addEventListener('click', function () {
+                theme = theme === 'dark' ? 'light' : 'dark';
+                root.setAttribute('data-theme', theme);
+                applyIcon();
+            });
+
+            /* Mobile menu */
+            const menuToggle = document.getElementById('menuToggle');
+            const mobileMenu = document.getElementById('mobileMenu');
+            menuToggle.addEventListener('click', function () {
+                const open = mobileMenu.classList.toggle('open');
+                menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+            mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            }));
+        })();
+
+        /* ============================================
+           DATA: PROCESS CHAIN
+           ============================================ */
+        const chainData = [
+            {
+                human: true,
+                title: "Ciudadano vota",
+                flag: "Acto humano",
+                icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+                desc: "El ciudadano marca su tarjetón en papel dentro de la cabina de votación. No existe interacción con ningún sistema digital en este punto."
+            },
+            {
+                human: true,
+                title: "Mesa de votación",
+                flag: "Acto humano",
+                icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>',
+                desc: "Al cierre de la jornada, la urna se abre en presencia de jurados y testigos. Los votos físicos se cuentan uno por uno, en el lugar, frente a quien quiera observar."
+            },
+            {
+                human: true,
+                title: "Jurados de votación",
+                flag: "Acto humano",
+                icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+                desc: "Ciudadanos sorteados aleatoriamente —no funcionarios ni empleados de ninguna empresa— ejecutan y certifican el conteo físico."
+            },
+            {
+                human: true,
+                title: "Formulario E-14",
+                flag: "Base legal física",
+                icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>',
+                desc: "Los jurados transcriben a mano los resultados al formulario E-14, en tres copias firmadas: transmisión, delegados de puesto y claveros. Este papel es la fuente legal de todo lo que sigue."
+            },
+            {
+                human: false,
+                title: "Preconteo (transmisión)",
+                flag: "Software — informativo",
+                icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>',
+                desc: "La copia de transmisión del E-14 se digitaliza (escaneo o dictado telefónico) y se envía a servidores centrales para publicar resultados preliminares la misma noche. Es informativo: no tiene valor jurídico."
+            },
+            {
+                human: false,
+                title: "Escrutinio",
+                flag: "Mixto — humano + software de apoyo",
+                icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+                desc: "Comisiones escrutadoras (jueces, notarios) revisan las actas físicas en audiencia pública, resuelven reclamaciones y pueden ordenar recuentos. El software solo apoya la consolidación y digitalización de lo que estas comisiones certifican."
+            },
+            {
+                human: true,
+                title: "Resultado oficial",
+                flag: "Acto jurídico",
+                icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+                desc: "El resultado se declara oficial solo tras este proceso de verificación humana y jurídica — nunca por la sola publicación de un sistema informático."
+            }
+        ];
+
+        const chainContainer = document.getElementById('chainContainer');
+        chainContainer.innerHTML = chainData.map(step => `
+  <div class="chain-link ${step.human ? 'is-human' : ''}">
+    <div class="chain-num">${step.icon}</div>
+    <div class="chain-content">
+      <div class="chain-content-head">
+        <div class="chain-title">${step.title}</div>
+        <span class="chain-flag ${step.human ? 'flag-human' : 'flag-software'}">${step.flag}</span>
+      </div>
+      <p class="chain-desc">${step.desc}</p>
+    </div>
+  </div>
+`).join('');
+
+        /* ============================================
+           DATA: FACT-CHECK CARDS (Denuncias)
+           ============================================ */
+        const fcData = [
+            {
+                status: "confirmado",
+                statusLabel: "Confirmado (caso puntual, 2014)",
+                title: "Irregularidades probadas en el software de transmisión — caso MIRA 2014",
+                denuncia: "El software de transmisión de resultados fue manipulado o saboteado, afectando el resultado de una lista al Senado.",
+                fuente: "Consejo de Estado, Sala Plena, fallo de nulidad electoral (~2018)",
+                evidencia: "Se identificaron registros de auditoría (logs) anómalos en 1.412 mesas, equivalentes a aproximadamente 236.000 votos, junto con destrucción de material que impidió una verificación completa.",
+                respuesta: "La Registraduría reconoció fallas de trazabilidad en ese proceso y se comprometió a mejorar los controles de auditoría del software de transmisión.",
+                auditoria: "El Consejo de Estado, máximo tribunal de lo contencioso administrativo, encontró suficiente evidencia para declarar la nulidad parcial de la elección en las mesas afectadas.",
+                conclusion: "Es el caso mejor documentado de una irregularidad real en el sistema. No hay evidencia de que haya sido un patrón sistémico nacional, pero confirma que las vulnerabilidades técnicas no son hipotéticas: ya ocurrieron una vez y motivaron cambios."
+            },
+            {
+                status: "parcial",
+                statusLabel: "Parcialmente confirmado",
+                title: "Concentración contractual en Thomas Greg & Sons",
+                denuncia: "Una sola empresa y sus filiales controlan una proporción desproporcionada de la logística e informática electoral, generando riesgo de opacidad.",
+                fuente: "Revista Raya, SECOP, informes de MOE sobre contratación electoral",
+                evidencia: "La Unión Temporal Integración Logística Electoral 2026, con Thomas Greg como socio mayoritario (cerca del 91% de participación en algunos contratos), recibió un contrato de aproximadamente 2,1 billones de pesos.",
+                respuesta: "La Registraduría sostiene que la concentración responde a procesos de licitación pública abiertos, no a asignación directa, y que el Estado ha buscado diversificar mediante la adquisición parcial de Indra.",
+                auditoria: "MOE ha documentado la concentración contractual como un hallazgo verificable, sin que esto implique necesariamente manipulación de resultados.",
+                conclusion: "La concentración es un hecho verificable y un riesgo legítimo de gobernanza —menos pluralidad de proveedores reduce los contrapesos— pero concentración contractual no es, por sí sola, evidencia de fraude electoral."
+            },
+            {
+                status: "sinevidencia",
+                statusLabel: "Sin evidencia concluyente",
+                title: "Modificaciones irregulares al censo electoral antes de las elecciones de 2026",
+                denuncia: "Se denunciaron cambios abruptos en el censo electoral días antes de la jornada —incluyendo cientos de miles de cédulas adicionales y nuevas mesas— como indicio de manipulación.",
+                fuente: "Declaraciones públicas del presidente Gustavo Petro, con tablas de datos presentadas como soporte",
+                evidencia: "Se identificaron variaciones en el número de cédulas habilitadas y mesas en ciertos puestos, comparadas con períodos anteriores.",
+                respuesta: "La Registraduría explicó las variaciones como parte de procesos administrativos ordinarios: depuración de bases, nuevas inscripciones y reasignación de mesas por densidad de votantes, no como alteraciones ad hoc.",
+                auditoria: "Las auditorías de partidos y de CAPEL revisadas no encontraron evidencia forense que sustente una alteración deliberada del censo vinculada a estos cambios.",
+                conclusion: "La denuncia señala variaciones reales en los datos, pero la explicación de que correspondan a fraude carece, hasta el momento, de evidencia forense pública que la sustente de forma concluyente. Tampoco puede descartarse sin una auditoría más profunda y abierta."
+            },
+            {
+                status: "falso",
+                statusLabel: "Falso",
+                title: "\"El software cuenta los votos y decide quién gana\"",
+                denuncia: "El software electoral determina directamente los resultados, sin intervención humana significativa.",
+                fuente: "Narrativa recurrente en redes sociales y declaraciones políticas de distintos sectores",
+                evidencia: "El conteo de votos ocurre físicamente en cada mesa, a cargo de jurados ciudadanos, antes de cualquier intervención digital. El E-14 en papel es la base legal; el software solo transmite y consolida esos datos.",
+                respuesta: "La Registraduría ha explicado públicamente, incluyendo material audiovisual, la diferencia entre preconteo (informativo) y escrutinio (jurídicamente vinculante).",
+                auditoria: "MOE, OEA y la UE han documentado de forma consistente que el conteo es manual y que el escrutinio —no el software— es el acto que produce el resultado oficial.",
+                conclusion: "Esta afirmación, en su forma más extendida, no corresponde a cómo funciona el sistema. El software consolida y transmite; no cuenta ni decide."
+            },
+            {
+                status: "parcial",
+                statusLabel: "Parcialmente confirmado",
+                title: "Limitaciones en la auditoría completa del código fuente",
+                denuncia: "Las auditorías al software no son completamente independientes ni exhaustivas, debido a restricciones de propiedad intelectual impuestas por los contratistas.",
+                fuente: "Informes de MOE y de misiones internacionales sobre auditoría de código fuente",
+                evidencia: "Las misiones de observación han señalado que el acceso al código fuente está sujeto a acuerdos de confidencialidad y ventanas de tiempo limitadas, lo que restringe el alcance de la revisión externa.",
+                respuesta: "La Registraduría sostiene que las auditorías cumplen los protocolos internacionales estándar y que ampliar el acceso es un proceso gradual.",
+                auditoria: "CAPEL y MOE han recomendado, en informes públicos, mayor apertura y tiempo de auditoría, sin calificar las auditorías existentes como simulacros.",
+                conclusion: "Es una crítica técnica legítima y documentada: las auditorías existen y han sido razonablemente rigurosas, pero tienen límites reales que vale la pena seguir corrigiendo, no es una denuncia de fraude en sí misma."
+            }
+        ];
+
+        const fcList = document.getElementById('fcList');
+        fcList.innerHTML = fcData.map((item, i) => `
+  <div class="fc-card" id="fc-${i}">
+    <button class="fc-trigger" aria-expanded="false" aria-controls="fc-panel-${i}" onclick="toggleFc(${i})">
+      <div class="fc-trigger-left">
+        <span class="fc-status status-${item.status}">${item.statusLabel}</span>
+        <span class="fc-trigger-title">${item.title}</span>
+      </div>
+      <span class="fc-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <div class="fc-panel" id="fc-panel-${i}">
+      <div class="fc-panel-inner">
+        <div class="fc-row"><span class="fc-row-label">Denuncia</span><p class="fc-row-text">${item.denuncia}</p><span class="fc-source-tag">${item.fuente}</span></div>
+        <div class="fc-row"><span class="fc-row-label">Evidencia</span><p class="fc-row-text">${item.evidencia}</p></div>
+        <div class="fc-row"><span class="fc-row-label">Respuesta oficial</span><p class="fc-row-text">${item.respuesta}</p></div>
+        <div class="fc-row"><span class="fc-row-label">Auditoría independiente</span><p class="fc-row-text">${item.auditoria}</p></div>
+        <div class="fc-row"><span class="fc-row-label">Conclusión</span><p class="fc-row-text">${item.conclusion}</p></div>
+      </div>
+    </div>
+  </div>
+`).join('');
+
+        function toggleFc(i) {
+            const card = document.getElementById('fc-' + i);
+            const btn = card.querySelector('.fc-trigger');
+            const isOpen = card.classList.contains('open');
+            card.classList.toggle('open');
+            btn.setAttribute('aria-expanded', !isOpen);
+        }
+
+        /* ============================================
+           DATA: AUDITS
+           ============================================ */
+        const auditData = [
+            {
+                org: "MOE — Misión de Observación Electoral",
+                title: "Informes sobre primera y segunda vuelta, 2026",
+                detail: "MOE documentó el proceso de preconteo y escrutinio, incluyendo observación directa en puestos de votación. Sus informes describen el proceso como ordenado, con recomendaciones puntuales sobre tiempos de auditoría de código fuente."
+            },
+            {
+                org: "OEA — Misión de Observación Electoral",
+                title: "Observación de auditorías de código fuente y simulacros",
+                detail: "La misión de la OEA participó en la observación de auditorías técnicas previas a la jornada electoral y calificó el proceso como transparente, sin reportar hallazgos de manipulación sistémica."
+            },
+            {
+                org: "Unión Europea",
+                title: "Declaración preliminar sobre el proceso electoral 2026",
+                detail: "La misión de observación de la UE describió el proceso como transparente y trazable, con auditorías de código fuente realizadas antes de la jornada, dentro de los protocolos internacionales estándar."
+            },
+            {
+                org: "CAPEL / IIDH",
+                title: "Auditorías técnicas de código fuente",
+                detail: "El Centro de Asesoría y Promoción Electoral ha participado en auditorías de las distintas fases del software (arquitectura, pruebas, revisión estática), señalando tanto fortalezas como limitaciones de tiempo y alcance."
+            },
+            {
+                org: "Partidos políticos",
+                title: "Auditorías de parte durante el proceso",
+                detail: "Los partidos con representación tienen derecho a designar auditores y testigos en las distintas etapas del proceso, desde la elaboración de kits electorales hasta el escrutinio."
+            },
+            {
+                org: "Consejo de Estado",
+                title: "Revisión judicial post-electoral (precedente 2014–2018)",
+                detail: "El máximo tribunal de lo contencioso administrativo mantiene la facultad de anular resultados en mesas donde se demuestren irregularidades, como ocurrió en el caso de 2014, fallado en 2018."
+            }
+        ];
+
+        const auditGrid = document.getElementById('auditGrid');
+        auditGrid.innerHTML = auditData.map((a, i) => `
+  <div class="audit-card" id="audit-${i}" onclick="toggleAudit(${i})" role="button" tabindex="0" onkeydown="if(event.key==='Enter')toggleAudit(${i})">
+    <div class="audit-card-head">
+      <div>
+        <div class="audit-org">${a.org}</div>
+        <div class="audit-title">${a.title}</div>
+      </div>
+      <span class="audit-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+    </div>
+    <div class="audit-detail"><div class="audit-detail-inner">${a.detail}</div></div>
+  </div>
+`).join('');
+
+        function toggleAudit(i) {
+            document.getElementById('audit-' + i).classList.toggle('open');
+        }
+
+        /* ============================================
+           DATA: VERIFICATION TABLE
+           ============================================ */
+        const verifData = [
+            { claim: "El software cuenta los votos", evidence: "El conteo lo realizan jurados humanos en la mesa, registrado en el E-14; el software solo consolida.", verdict: "falso", verdictLabel: "Falso" },
+            { claim: "El software define quién gana la elección", evidence: "El resultado oficial lo certifican comisiones escrutadoras en audiencia pública; el preconteo es solo informativo.", verdict: "falso", verdictLabel: "Falso" },
+            { claim: "El software tiene acceso al censo electoral completo", evidence: "Consulta el censo para validaciones puntuales, pero no lo administra ni lo contiene de forma íntegra.", verdict: "falso", verdictLabel: "Falso (impreciso)" },
+            { claim: "Se puede robar una elección fácilmente con el software", evidence: "Requeriría complicidad masiva de jurados, testigos y comisiones, además de vulnerar la cadena física de custodia del E-14.", verdict: "hipotesis", verdictLabel: "Sin evidencia concluyente" },
+            { claim: "Hubo irregularidades probadas en el software en 2014", evidence: "El Consejo de Estado encontró logs anómalos y destrucción de material en 1.412 mesas (caso MIRA).", verdict: "verdadero", verdictLabel: "Verdadero" },
+            { claim: "Las vulnerabilidades de 2014 demuestran fraude sistémico actual", evidence: "El caso de 2014 fue puntual y motivó mejoras posteriores; no hay evidencia de que se repita de forma sistémica hoy.", verdict: "parcial", verdictLabel: "Parcialmente cierto" },
+            { claim: "Los resultados oficiales dependen exclusivamente del software", evidence: "Dependen del E-14 físico y del escrutinio humano y judicial posterior.", verdict: "falso", verdictLabel: "Falso" },
+            { claim: "Los formularios físicos E-14 son la base legal del proceso", evidence: "Son la fuente primaria y legal; el dato digital no tiene validez jurídica sin respaldo físico.", verdict: "verdadero", verdictLabel: "Verdadero" },
+            { claim: "Una sola empresa concentra buena parte de la logística electoral", evidence: "Thomas Greg & Sons y filiales han tenido una participación contractual mayoritaria histórica y reciente (UT ILE 2026).", verdict: "verdadero", verdictLabel: "Verdadero" },
+            { claim: "Las auditorías internacionales no encontraron fraude sistémico reciente", evidence: "MOE, OEA y UE describen el proceso como transparente; no reportan hallazgos de manipulación masiva en elecciones recientes.", verdict: "verdadero", verdictLabel: "Verdadero" },
+            { claim: "El censo fue alterado deliberadamente antes de las elecciones de 2026", evidence: "Las variaciones reportadas se explican, según la Registraduría y las auditorías revisadas, por procesos administrativos ordinarios.", verdict: "hipotesis", verdictLabel: "Sin evidencia concluyente" },
+            { claim: "Las auditorías de código fuente tienen límites por propiedad intelectual", evidence: "Misiones internacionales han señalado restricciones de tiempo y acceso en la revisión del código de contratistas privados.", verdict: "verdadero", verdictLabel: "Verdadero" }
+        ];
+
+        const verdictClass = { verdadero: "status-confirmado", falso: "status-falso", parcial: "status-parcial", hipotesis: "status-sinevidencia" };
+
+        function renderVerifTable() {
+            const search = document.getElementById('verifSearch').value.toLowerCase();
+            const activeFilter = document.querySelector('#verifFilters .filter-chip.active').dataset.filter;
+            const filtered = verifData.filter(row => {
+                const matchesSearch = row.claim.toLowerCase().includes(search) || row.evidence.toLowerCase().includes(search);
+                const matchesFilter = activeFilter === 'todos' || row.verdict === activeFilter;
+                return matchesSearch && matchesFilter;
+            });
+            const body = document.getElementById('verifBody');
+            const noResults = document.getElementById('noResults');
+            if (filtered.length === 0) {
+                body.innerHTML = '';
+                noResults.style.display = 'block';
+                return;
+            }
+            noResults.style.display = 'none';
+            body.innerHTML = filtered.map(row => `
+    <tr>
+      <td class="claim-cell" data-label="Afirmación">${row.claim}</td>
+      <td data-label="Evidencia">${row.evidence}</td>
+      <td data-label="Veredicto"><span class="verdict-pill ${verdictClass[row.verdict]}">${row.verdictLabel}</span></td>
+    </tr>
+  `).join('');
+        }
+
+        document.getElementById('verifSearch').addEventListener('input', renderVerifTable);
+        document.querySelectorAll('#verifFilters .filter-chip').forEach(chip => {
+            chip.addEventListener('click', function () {
+                document.querySelectorAll('#verifFilters .filter-chip').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                renderVerifTable();
+            });
+        });
+        renderVerifTable();
+
+        /* ============================================
+           DATA: DOCUMENT LIBRARY
+           ============================================ */
+        const docIcons = {
+            auditoria: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+            informe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>',
+            sentencia: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M5 7l7-5 7 5M3 21h18M5 7v14M19 7v14"/></svg>',
+            comunicado: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.2-3"/></svg>',
+            prensa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg>'
+        };
+
+        const docData = [
+            { cat: "auditoria", catLabel: "Auditoría", title: "Auditorías de código fuente — partidos, CAPEL y simulacros 2026", desc: "Revisiones técnicas por fases (arquitectura, pruebas estáticas, simulacros) realizadas antes de la jornada electoral.", source: "CAPEL / IIDH · Partidos políticos" },
+            { cat: "sentencia", catLabel: "Sentencia", title: "Fallo del Consejo de Estado — nulidad electoral, caso MIRA 2014", desc: "Sala Plena declara irregularidades probadas en 1.412 mesas por logs anómalos y destrucción de material.", source: "Consejo de Estado, Sala Plena" },
+            { cat: "informe", catLabel: "Informe técnico", title: "Informe de observación electoral — primera y segunda vuelta 2026", desc: "Descripción del proceso de preconteo, escrutinio y auditorías observadas directamente en puestos de votación.", source: "MOE — Misión de Observación Electoral" },
+            { cat: "informe", catLabel: "Informe técnico", title: "Declaración preliminar sobre el proceso electoral colombiano", desc: "Evaluación de transparencia y trazabilidad del proceso, con observación de auditorías de código fuente.", source: "Misión de Observación Electoral de la Unión Europea" },
+            { cat: "informe", catLabel: "Informe técnico", title: "Observación de auditorías de código fuente y jornada electoral", desc: "Participación en la observación de auditorías técnicas previas a la jornada y durante el escrutinio.", source: "OEA — Misión de Observación Electoral" },
+            { cat: "comunicado", catLabel: "Comunicado", title: "Así se garantiza la transparencia en las elecciones", desc: "Explicación institucional sobre el funcionamiento del preconteo, el escrutinio y los controles del E-14.", source: "Registraduría Nacional del Estado Civil" },
+            { cat: "comunicado", catLabel: "Comunicado", title: "Comunicados sobre auditorías al código fuente", desc: "Pronunciamientos oficiales sobre el calendario y alcance de las auditorías previas a la elección de 2026.", source: "Registraduría Nacional del Estado Civil" },
+            { cat: "prensa", catLabel: "Prensa", title: "El preconteo, los E-14 y la tecnología de Thomas Greg", desc: "Reportaje explicativo sobre el rol técnico de los contratistas privados en la transmisión de resultados.", source: "El País (Colombia)" },
+            { cat: "prensa", catLabel: "Prensa", title: "Detector de mentiras sobre Thomas Greg y el software electoral", desc: "Verificación periodística de afirmaciones comunes sobre las funciones reales del software de preconteo.", source: "La Silla Vacía" },
+            { cat: "prensa", catLabel: "Prensa", title: "Análisis de contratos y empresas involucradas en logística electoral", desc: "Investigación sobre la concentración contractual y la historia empresarial de los principales operadores.", source: "Revista Raya" },
+            { cat: "informe", catLabel: "Informe técnico", title: "Contratos públicos — Unión Temporal Integración Logística Electoral 2026", desc: "Registro público del contrato adjudicado para la logística electoral de 2026, por aproximadamente 2,1 billones de pesos.", source: "SECOP" },
+            { cat: "informe", catLabel: "Informe técnico", title: "Observaciones técnicas a procesos electorales previos", desc: "Análisis técnico independiente sobre aspectos de seguridad digital del proceso electoral colombiano.", source: "Fundación Karisma" }
+        ];
+
+        function renderDocs() {
+            const search = document.getElementById('docSearch').value.toLowerCase();
+            const activeFilter = document.querySelector('#docFilters .filter-chip.active').dataset.filter;
+            const filtered = docData.filter(d => {
+                const matchesSearch = d.title.toLowerCase().includes(search) || d.desc.toLowerCase().includes(search) || d.source.toLowerCase().includes(search);
+                const matchesFilter = activeFilter === 'todos' || d.cat === activeFilter;
+                return matchesSearch && matchesFilter;
+            });
+            const grid = document.getElementById('docGrid');
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="no-results" style="grid-column:1/-1;">No se encontraron documentos con ese criterio.</div>';
+                return;
+            }
+            grid.innerHTML = filtered.map(d => `
+    <div class="doc-card">
+      <div class="doc-card-top">
+        <div class="doc-icon">${docIcons[d.cat]}</div>
+        <span class="doc-cat">${d.catLabel}</span>
+      </div>
+      <div class="doc-title">${d.title}</div>
+      <p class="doc-desc">${d.desc}</p>
+      <div class="doc-source">${d.source}</div>
+    </div>
+  `).join('');
+        }
+
+        document.getElementById('docSearch').addEventListener('input', renderDocs);
+        document.querySelectorAll('#docFilters .filter-chip').forEach(chip => {
+            chip.addEventListener('click', function () {
+                document.querySelectorAll('#docFilters .filter-chip').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                renderDocs();
+            });
+        });
+        renderDocs();
+
+        /* ============================================
+           SCROLL REVEAL (subtle)
+           ============================================ */
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const revealEls = document.querySelectorAll('.chain-link, .tl-item, .fc-card, .audit-card, .doc-card, .concl-card');
+            revealEls.forEach(el => { el.style.opacity = '0'; el.style.transform = 'translateY(14px)'; el.style.transition = 'opacity 0.5s ease, transform 0.5s ease'; });
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+            revealEls.forEach(el => io.observe(el));
+        }
+    </script>
+</body>
+
+</html>
